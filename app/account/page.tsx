@@ -2,6 +2,7 @@
 
 import { useEffect, useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { supabase } from "../lib/supabaseClient";
 
 export default function AccountPage() {
@@ -264,7 +265,14 @@ export default function AccountPage() {
           </div>
         </div>
       </div>
+
+      <div className="rounded-lg border border-cyan-400/30 bg-cyan-400/10 p-4 shadow-sm">
+        <h2 className="text-sm font-semibold text-white">Plan & subscription</h2>
+        <p className="mt-2 text-sm text-white/80">View your Kuvlo plan, upgrade to Pro, or manage your Polar subscription.</p>
+        <Link href="/billing" className="mt-4 inline-flex rounded-md bg-cyan-300 px-4 py-2 text-sm font-bold text-slate-950 hover:bg-cyan-200">
+          Open billing
+        </Link>
+      </div>
     </div>
   );
 }
-

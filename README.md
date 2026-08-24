@@ -97,7 +97,8 @@ kuvlo/
 **Backend services:** Supabase Auth + Postgres  
 **Email:** Resend  
 **Data export:** SheetJS / XLSX  
-**Payments:** Configurable external payment links  
+**Subscriptions:** Polar checkout, signed webhooks, and customer portal
+**Payments:** Configurable external payment links and Stripe Connect
 **Deployment model:** Standard Next.js deployment with environment-based configuration
 
 ## Run locally
@@ -121,6 +122,10 @@ FROM_EMAIL=...
 NOTIFY_EMAIL=...
 CRON_SECRET=...
 NEXT_PUBLIC_APP_URL=http://localhost:3000
+POLAR_ACCESS_TOKEN=...
+POLAR_WEBHOOK_SECRET=...
+POLAR_PRODUCT_ID=...
+POLAR_SERVER=sandbox
 ```
 
 Then run:
@@ -143,6 +148,9 @@ DATABASE_SCHEMA.md
 ```
 
 Additional SQL files document later schema additions and fixes.
+
+For Pro subscription setup, run `ADD_POLAR_SUBSCRIPTIONS.sql` and follow
+`POLAR_SETUP.md`.
 
 ## Security notes
 
