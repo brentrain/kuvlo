@@ -48,16 +48,16 @@ export default function BillingPage() {
   const hasPolarSubscription = Boolean(profile.polar_subscription_id);
 
   return (
-    <div className="space-y-6 p-3 sm:p-6">
-      <div>
+    <div className="space-y-6 p-3 text-center sm:p-6">
+      <div className="mx-auto max-w-2xl">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">Billing</p>
         <h1 className="mt-2 text-3xl font-black text-white">Your Kuvlo subscription</h1>
-        <p className="mt-2 max-w-2xl text-slate-300">Upgrade Kuvlo when you need more than five clients. Polar securely handles subscription checkout and management.</p>
+        <p className="mt-2 text-slate-300">Upgrade Kuvlo when you need more than five clients. Polar securely handles subscription checkout and management.</p>
       </div>
       {error && <div className="rounded-xl border border-rose-400/30 bg-rose-400/10 p-4 text-rose-200">{error}</div>}
-      <div className="max-w-2xl">
+      <div className="mx-auto w-full max-w-2xl">
         <section className="rounded-2xl border border-white/10 bg-slate-900/80 p-5">
-          <div className="flex items-center justify-between gap-3"><h2 className="text-xl font-bold text-white">Your Kuvlo plan</h2><span className="rounded-full bg-cyan-300 px-3 py-1 text-xs font-black uppercase text-slate-950">{pro ? "Pro" : "Free"}</span></div>
+          <div className="flex flex-col items-center justify-center gap-3"><h2 className="text-xl font-bold text-white">Your Kuvlo plan</h2><span className="rounded-full bg-cyan-300 px-3 py-1 text-xs font-black uppercase text-slate-950">{pro ? "Pro" : "Free"}</span></div>
           <p className="mt-4 text-slate-300">{pro ? "Unlimited clients and full access to Kuvlo." : "Use every core tool with up to 5 clients. Upgrade to Kuvlo Pro for $29/month when you are ready."}</p>
           <button onClick={() => begin(hasPolarSubscription ? "/api/billing/portal" : "/api/billing/checkout")} disabled={busy} className="mt-6 w-full rounded-xl bg-gradient-to-r from-cyan-300 to-sky-400 px-5 py-3 font-black text-slate-950 disabled:opacity-50">{busy ? "Opening…" : hasPolarSubscription ? "Manage subscription" : "Upgrade to Pro"}</button>
           {profile.subscription_status && <p className="mt-3 text-xs text-slate-400">Subscription status: {profile.subscription_status.replaceAll("_", " ")}</p>}
