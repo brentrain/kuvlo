@@ -23,7 +23,7 @@ export default function LandingHeader() {
         <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-300 md:flex" aria-label="Public navigation">
           {LINKS.map((link) => <a key={link.href} href={link.href} className="transition hover:text-cyan-300">{link.label}</a>)}
           <Link href="/auth" className="transition hover:text-cyan-300">Sign in</Link>
-          <Link href="/auth?mode=signup" className="rounded-full bg-gradient-to-r from-cyan-300 to-sky-400 px-5 py-2.5 font-bold text-slate-950 transition hover:brightness-110">Get started</Link>
+          <Link href="/auth?mode=signup&utm_campaign=signup&utm_content=header" className="rounded-full bg-gradient-to-r from-cyan-300 to-sky-400 px-5 py-2.5 font-bold text-slate-950 transition hover:brightness-110">Get started</Link>
         </nav>
 
         <button
@@ -44,7 +44,7 @@ export default function LandingHeader() {
         <nav className="absolute left-4 right-4 top-full mt-2 rounded-2xl border border-white/10 bg-[#0b1729] p-3 shadow-2xl shadow-black/50 md:hidden" aria-label="Mobile public navigation">
           {LINKS.map((link) => <a key={link.href} href={link.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3.5 font-semibold text-slate-200 hover:bg-white/5">{link.label}</a>)}
           <Link href="/auth" onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3.5 font-semibold text-slate-200 hover:bg-white/5">Sign in</Link>
-          <Link href="/auth?mode=signup" onClick={() => setOpen(false)} className="mt-2 block rounded-xl bg-gradient-to-r from-cyan-300 to-sky-400 px-4 py-3.5 text-center font-bold text-slate-950">Get started</Link>
+          <Link href="/auth?mode=signup&utm_campaign=signup&utm_content=mobile_header" onClick={() => setOpen(false)} className="mt-2 block rounded-xl bg-gradient-to-r from-cyan-300 to-sky-400 px-4 py-3.5 text-center font-bold text-slate-950">Get started</Link>
         </nav>
       ) : null}
     </header>

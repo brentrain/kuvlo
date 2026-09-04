@@ -115,7 +115,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
               <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-6xl">{solution.title}</h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">{solution.description}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/auth?mode=signup" className="rounded-full bg-gradient-to-r from-cyan-300 to-sky-400 px-7 py-4 text-center text-sm font-black text-slate-950">Start free</Link>
+                <Link href={`/auth?mode=signup&utm_campaign=signup&utm_content=${slug}_hero`} className="rounded-full bg-gradient-to-r from-cyan-300 to-sky-400 px-7 py-4 text-center text-sm font-black text-slate-950">Start free</Link>
                 <Link href="/#features" className="rounded-full border border-white/20 px-7 py-3.5 text-center text-sm font-bold hover:bg-white/10">See Kuvlo in action</Link>
               </div>
               <p className="mt-4 text-sm text-cyan-100/80">All core tools free for up to 5 clients.</p>
@@ -138,9 +138,9 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
 
         <section className="border-y border-white/10 bg-white/[0.04] px-4 py-16 sm:px-6"><div className="mx-auto max-w-4xl"><h2 className="text-3xl font-black tracking-tight">Questions, answered</h2><div className="mt-8 space-y-4">{solution.faqs.map((faq) => <details key={faq.question} className="group rounded-2xl border border-white/10 bg-[#0b1729] p-5"><summary className="cursor-pointer list-none font-bold">{faq.question}<span className="float-right text-cyan-300 group-open:rotate-45">+</span></summary><p className="mt-4 leading-7 text-slate-400">{faq.answer}</p></details>)}</div></div></section>
 
-        <section className="px-4 py-16 text-center sm:px-6 sm:py-20"><div className="mx-auto max-w-3xl rounded-3xl bg-gradient-to-br from-cyan-300 via-sky-400 to-violet-500 px-6 py-12 text-slate-950"><h2 className="text-3xl font-black">Put your next job in Kuvlo.</h2><p className="mx-auto mt-4 max-w-xl text-lg">Start with the complete core workflow and your first five clients free.</p><Link href="/auth?mode=signup" className="mt-8 inline-flex rounded-full bg-slate-950 px-7 py-4 text-sm font-black text-white">Start free</Link></div></section>
+        <section className="px-4 py-16 text-center sm:px-6 sm:py-20"><div className="mx-auto max-w-3xl rounded-3xl bg-gradient-to-br from-cyan-300 via-sky-400 to-violet-500 px-6 py-12 text-slate-950"><h2 className="text-3xl font-black">Put your next job in Kuvlo.</h2><p className="mx-auto mt-4 max-w-xl text-lg">Start with the complete core workflow and your first five clients free.</p><Link href={`/auth?mode=signup&utm_campaign=signup&utm_content=${slug}_final`} className="mt-8 inline-flex rounded-full bg-slate-950 px-7 py-4 text-sm font-black text-white">Start free</Link></div></section>
       </main>
-      <footer className="px-6 py-8 text-center text-sm text-slate-500">© {new Date().getFullYear()} Kuvlo. Simple field service operations.</footer>
+      <footer className="px-6 py-8 text-center text-sm text-slate-500">© {new Date().getFullYear()} Kuvlo. <Link className="ml-3 hover:text-cyan-300" href="/privacy">Privacy</Link> <Link className="ml-3 hover:text-cyan-300" href="/terms">Terms</Link></footer>
     </div>
   );
 }

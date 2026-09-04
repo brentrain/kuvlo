@@ -47,6 +47,11 @@ export async function GET(request: Request) {
       if (visit.campaign) counts[visit.campaign] = (counts[visit.campaign] || 0) + 1;
       return counts;
     }, {})).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([name, count]) => ({ name, count }));
+    const signupIntents = Object.entries(visits.filter((visit) => visit.campaign === "signup").reduce<Record<string, number>>((counts, visit) => {
+      const value = visit.content || "unknown";
+      counts[value] = (counts[value] || 0) + 1;
+      return counts;
+    }, {})).sort((a, b) => b[1] - a[1]).map(([name, count]) => ({ name, count }));
 
     console.log(JSON.stringify({ level: "info", msg: "admin_overview", requestId, ms: Date.now() - started }));
     return NextResponse.json({
@@ -89,6 +94,7 @@ export async function GET(request: Request) {
         devices: tally("device"),
         referrers: tally("referrer"),
         campaigns,
+        signupIntents,
       },
       recentWebhooks: webhookEvents.slice(0, 12),
       generatedAt: now.toISOString(),

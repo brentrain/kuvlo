@@ -227,7 +227,7 @@ export default function LandingPage() {
                 Schedule work, manage customers, create invoices, and collect payments—wherever the day takes you.
               </p>
               <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <Link href="/auth?mode=signup" className="w-full rounded-full bg-gradient-to-r from-cyan-300 to-sky-400 px-7 py-4 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:brightness-110 sm:w-auto">
+              <Link href="/auth?mode=signup&utm_campaign=signup&utm_content=homepage_hero" className="w-full rounded-full bg-gradient-to-r from-cyan-300 to-sky-400 px-7 py-4 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:brightness-110 sm:w-auto">
                 Start free
               </Link>
                 <a href="#product-tour" className="w-full rounded-full border border-white/20 px-7 py-3.5 text-sm font-bold transition hover:bg-white/10 sm:w-auto">See how it works</a>
@@ -315,7 +315,7 @@ export default function LandingPage() {
           <div className="mx-auto max-w-3xl rounded-3xl bg-gradient-to-br from-cyan-300 via-sky-400 to-violet-500 px-5 py-10 text-slate-950 shadow-2xl shadow-cyan-500/20 sm:px-8 sm:py-12">
             <h2 className="text-3xl font-bold tracking-tight">Your next job belongs in Kuvlo.</h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-slate-800">Get organized, invoice professionally, and make it easier to get paid. Start with up to five clients free.</p>
-            <Link href="/auth?mode=signup" className="mt-8 inline-flex rounded-full bg-slate-950 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-slate-800">
+            <Link href="/auth?mode=signup&utm_campaign=signup&utm_content=homepage_final" className="mt-8 inline-flex rounded-full bg-slate-950 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-slate-800">
               Start your free plan
             </Link>
           </div>
@@ -323,7 +323,7 @@ export default function LandingPage() {
       </main>
 
       <footer className="px-6 py-8 text-center text-sm text-slate-500">
-        © {new Date().getFullYear()} Kuvlo. Simple field service operations.
+        © {new Date().getFullYear()} Kuvlo. Simple field service operations. <Link className="ml-3 hover:text-cyan-300" href="/privacy">Privacy</Link> <Link className="ml-3 hover:text-cyan-300" href="/terms">Terms</Link>
       </footer>
     </div>
   );

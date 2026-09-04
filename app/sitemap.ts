@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
+    { url: "https://kuvlo.io/privacy", lastModified: new Date(), changeFrequency: "yearly", priority: 0.2 },
+    { url: "https://kuvlo.io/terms", lastModified: new Date(), changeFrequency: "yearly", priority: 0.2 },
   ];
 
   const solutions = [
