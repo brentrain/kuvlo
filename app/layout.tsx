@@ -60,13 +60,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
   return (
     <html lang="en">
-      <head>
-        <title>Kuvlo</title>
-        <meta
-          name="description"
-          content="Simple field service operations for independent businesses."
-        />
-      </head>
       <body className="min-h-screen bg-[#07111f] bg-[radial-gradient(circle_at_top_left,_rgba(6,182,212,0.22),_transparent_38%),radial-gradient(circle_at_top_right,_rgba(139,92,246,0.2),_transparent_34%)] text-slate-50">
         <AnalyticsTracker />
         {isPublicPage ? (

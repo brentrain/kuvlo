@@ -1,5 +1,68 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import LandingHeader from "./components/LandingHeader";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://kuvlo.io"),
+  title: "Field Service Software for Owner-Operators | Kuvlo",
+  description:
+    "Schedule jobs, manage customers, create professional invoices, and collect payments with simple field service software built for owner-operators.",
+  alternates: { canonical: "/" },
+  keywords: [
+    "field service software",
+    "field service software for small business",
+    "job scheduling software",
+    "service business invoicing software",
+    "owner operator business software",
+  ],
+  openGraph: {
+    type: "website",
+    url: "https://kuvlo.io",
+    siteName: "Kuvlo",
+    title: "Run Every Job From One Simple App | Kuvlo",
+    description:
+      "Schedule work, manage customers, create invoices, and collect payments—free for up to five clients.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Run Every Job From One Simple App | Kuvlo",
+    description:
+      "Simple scheduling, customer management, invoicing, and payments for owner-operated service businesses.",
+  },
+};
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Kuvlo",
+  url: "https://kuvlo.io",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  description:
+    "Field service software for owner-operators to schedule jobs, manage customers, create invoices, and collect payments.",
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Free",
+      price: "0",
+      priceCurrency: "USD",
+      description: "All core tools for up to five clients.",
+    },
+    {
+      "@type": "Offer",
+      name: "Kuvlo Pro",
+      price: "29",
+      priceCurrency: "USD",
+      description: "Unlimited clients and full access to Kuvlo.",
+    },
+  ],
+  featureList: [
+    "Job scheduling",
+    "Customer management",
+    "Professional invoicing",
+    "Online payment links",
+  ],
+};
 
 const FEATURES = [
   {
@@ -147,6 +210,10 @@ function HeroProductPreview() {
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-[#07111f] text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+      />
       <LandingHeader />
 
       <main>
