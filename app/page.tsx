@@ -89,49 +89,111 @@ function FeaturePreview({ type }: { type: string }) {
   );
 }
 
+function HeroProductPreview() {
+  return (
+    <div className="relative mx-auto w-full max-w-xl">
+      <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-r from-cyan-400/20 to-violet-500/20 blur-2xl" />
+      <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0b1729]/95 p-3 shadow-2xl shadow-black/40 sm:p-5">
+        <div className="flex items-center justify-between border-b border-white/10 pb-4">
+          <div>
+            <p className="text-xs font-semibold text-slate-400">Today&apos;s route</p>
+            <p className="mt-1 font-bold text-white">Three jobs, one clear view</p>
+          </div>
+          <span className="rounded-full bg-emerald-400/15 px-3 py-1.5 text-xs font-bold text-emerald-300">3 jobs</span>
+        </div>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-[1.15fr_0.85fr]">
+          <div className="space-y-2">
+            {[
+              ["8:30", "HVAC maintenance", "Jordan’s Coffee", "Done"],
+              ["11:00", "Kitchen repair", "Maya Williams", "In progress"],
+              ["2:30", "Estimate visit", "Oak Street Studio", "Scheduled"],
+            ].map(([time, job, customer, status], index) => (
+              <div key={job} className="grid grid-cols-[42px_1fr] gap-3 rounded-xl border border-white/10 bg-slate-950/70 p-3 text-left">
+                <span className="text-xs font-bold text-cyan-300">{time}</span>
+                <div className="min-w-0">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="truncate text-xs font-bold text-white sm:text-sm">{job}</p>
+                    <span className={index === 1 ? "text-[10px] font-semibold text-amber-300" : "text-[10px] font-semibold text-emerald-300"}>{status}</span>
+                  </div>
+                  <p className="mt-1 truncate text-[11px] text-slate-400">{customer}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-col rounded-xl border border-white/10 bg-slate-950/70 p-4 text-left">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-sky-300">Invoice</span>
+              <span className="rounded-full bg-emerald-400/15 px-2 py-1 text-[10px] font-bold text-emerald-300">Paid</span>
+            </div>
+            <p className="mt-4 text-xs text-slate-400">Jordan’s Coffee</p>
+            <p className="mt-1 text-3xl font-black text-white">$485</p>
+            <div className="my-4 h-px bg-white/10" />
+            <div className="space-y-2 text-xs text-slate-400">
+              <p className="flex justify-between"><span>Service call</span><span className="text-slate-200">$125</span></p>
+              <p className="flex justify-between"><span>Parts</span><span className="text-slate-200">$360</span></p>
+            </div>
+            <div className="mt-auto pt-5">
+              <div className="rounded-lg bg-gradient-to-r from-cyan-300 to-sky-400 px-3 py-2.5 text-center text-xs font-black text-slate-950">Payment received</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-[#07111f] text-white">
       <LandingHeader />
 
       <main>
-        <section className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-28">
+        <section className="relative overflow-hidden px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.28),_transparent_45%),radial-gradient(circle_at_80%_20%,_rgba(139,92,246,0.3),_transparent_38%)]" />
-          <div className="relative mx-auto max-w-4xl text-center">
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-cyan-300 sm:mb-5 sm:text-sm">Built for independent service businesses and solopreneurs</p>
-            <h1 className="text-4xl font-black tracking-tight sm:text-6xl lg:text-7xl">Schedule jobs, manage customers, <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">send invoices, and get paid.</span></h1>
-            <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
-              Kuvlo helps independent service professionals run their business from the field—all in one place, without spreadsheets, paperwork, or complicated software.
-            </p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+            <div className="text-center lg:text-left">
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-cyan-300 sm:text-sm">Field service software for owner-operators</p>
+              <h1 className="text-4xl font-black tracking-tight sm:text-6xl lg:text-7xl">Run every job from <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">one simple app.</span></h1>
+              <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl lg:mx-0">
+                Schedule work, manage customers, create invoices, and collect payments—wherever the day takes you.
+              </p>
+              <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
               <Link href="/auth?mode=signup" className="w-full rounded-full bg-gradient-to-r from-cyan-300 to-sky-400 px-7 py-4 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:brightness-110 sm:w-auto">
-                Start free with up to 5 clients
+                Start free
               </Link>
-              <Link href="/auth" className="w-full rounded-full border border-white/20 px-7 py-3.5 text-sm font-bold transition hover:bg-white/10 sm:w-auto">
-                I already have an account
-              </Link>
+                <a href="#product-tour" className="w-full rounded-full border border-white/20 px-7 py-3.5 text-sm font-bold transition hover:bg-white/10 sm:w-auto">See how it works</a>
+              </div>
+              <p className="mt-4 text-sm font-medium text-cyan-100/80">All core tools free for up to 5 clients.</p>
+
+              <ul className="mt-7 grid grid-cols-2 gap-3 text-left text-sm font-semibold text-slate-200" aria-label="Core Kuvlo features">
+                {["Job scheduling", "Customer records", "Professional invoices", "Online payments"].map((feature) => (
+                  <li key={feature} className="flex items-center gap-2"><span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-xs text-emerald-300">✓</span>{feature}</li>
+                ))}
+              </ul>
             </div>
-            <p className="mt-4 text-sm font-medium text-cyan-100/80">
-              No time limit. Add your first five clients and try the complete workflow.
-            </p>
-            <div className="mx-auto mt-10 grid max-w-3xl gap-2 rounded-2xl border border-white/10 bg-white/5 p-3 text-sm font-semibold text-slate-200 backdrop-blur sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center sm:p-4">
-              <span className="rounded-xl bg-white/5 px-3 py-3">Send the invoice</span>
-              <span className="hidden text-cyan-300 sm:block">→</span>
-              <span className="rounded-xl bg-white/5 px-3 py-3">Customer taps Pay Now</span>
-              <span className="hidden text-cyan-300 sm:block">→</span>
-              <span className="rounded-xl bg-emerald-400/10 px-3 py-3 text-emerald-300">Receive payment</span>
-            </div>
+
+            <HeroProductPreview />
           </div>
         </section>
 
-        <section id="features" className="scroll-mt-20 border-y border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent px-4 py-16 sm:px-6 sm:py-20">
+        <section id="product-tour" className="scroll-mt-20 border-y border-white/10 bg-white/[0.04] px-4 py-7 sm:px-6">
+          <div className="mx-auto grid max-w-6xl gap-4 text-center sm:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] sm:items-center">
+            {["Schedule the job", "Complete the work", "Send the invoice", "Get paid"].map((step, index) => (
+              <div key={step} className="contents">
+                <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-sm font-bold text-slate-100"><span className="mr-2 text-cyan-300">{index + 1}</span>{step}</div>
+                {index < 3 ? <span className="hidden text-cyan-300 sm:block">→</span> : null}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="features" className="scroll-mt-20 bg-gradient-to-b from-white/[0.04] to-transparent px-4 py-16 sm:px-6 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto mb-12 max-w-3xl text-center">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sky-300">One simple workspace</p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Everything you need to run the day</h2>
-              <p className="mt-4 text-lg leading-8 text-slate-400">
-                No scattered spreadsheets, paper notes, or disconnected tools. Kuvlo keeps the essentials of your service business together and easy to reach.
-              </p>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sky-300">See Kuvlo in action</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">The essentials, ready when you are</h2>
             </div>
             <div className="grid gap-6 md:grid-cols-2">
             {FEATURES.map((feature) => (
@@ -153,22 +215,22 @@ export default function LandingPage() {
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sky-300">Made for the way you work</p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Less time running software. More time running your business.</h2>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Built for the person doing the work—and running the business.</h2>
               <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-400">
                 Kuvlo is designed for one-person and independent service businesses that need useful tools without a complicated system to manage.
               </p>
             </div>
             <div className="rounded-2xl border border-violet-400/25 bg-gradient-to-br from-violet-500/20 to-cyan-400/10 p-6 sm:p-8">
-              <p className="text-2xl font-semibold leading-9">Schedule the job. Keep the contact. Send the invoice. Give customers a simple way to pay.</p>
-              <p className="mt-5 text-cyan-200">One place, from first call to received payment.</p>
+              <p className="text-2xl font-semibold leading-9">Everything you need to move a customer from booked to paid, without the bloat of enterprise software.</p>
+              <p className="mt-5 text-cyan-200">Start free with your first five clients.</p>
             </div>
           </div>
         </section>
 
         <section className="border-t border-white/10 px-6 py-20 text-center">
           <div className="mx-auto max-w-3xl rounded-3xl bg-gradient-to-br from-cyan-300 via-sky-400 to-violet-500 px-5 py-10 text-slate-950 shadow-2xl shadow-cyan-500/20 sm:px-8 sm:py-12">
-            <h2 className="text-3xl font-bold tracking-tight">Ready to put the busywork in one place?</h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-slate-800">Start organizing your customers, schedule, invoices, and billing with Kuvlo. Your first five clients are free.</p>
+            <h2 className="text-3xl font-bold tracking-tight">Your next job belongs in Kuvlo.</h2>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-slate-800">Get organized, invoice professionally, and make it easier to get paid. Start with up to five clients free.</p>
             <Link href="/auth?mode=signup" className="mt-8 inline-flex rounded-full bg-slate-950 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-slate-800">
               Start your free plan
             </Link>
