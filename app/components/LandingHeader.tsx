@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useState } from "react";
 
 const LINKS = [
-  { href: "#features", label: "Features" },
-  { href: "#why-kuvlo", label: "Why Kuvlo" },
+  { href: "/#features", label: "Features" },
+  { href: "/#solutions", label: "Solutions" },
+  { href: "/#why-kuvlo", label: "Why Kuvlo" },
 ];
 
 export default function LandingHeader() {

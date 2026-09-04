@@ -278,6 +278,23 @@ export default function LandingPage() {
           </div>
         </section>
 
+        <section id="solutions" className="scroll-mt-20 border-y border-white/10 bg-white/[0.04] px-4 py-16 sm:px-6 sm:py-20">
+          <div className="mx-auto max-w-6xl">
+            <div className="max-w-3xl"><p className="text-sm font-semibold uppercase tracking-[0.2em] text-sky-300">Built for businesses in motion</p><h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">See how Kuvlo fits your work</h2></div>
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {[
+                ["Handyman businesses", "Organize repair visits, customer details, invoices, and payments.", "/solutions/handyman-business-software"],
+                ["Cleaning businesses", "Keep cleaning jobs, client information, and billing in one place.", "/solutions/cleaning-business-software"],
+                ["Mobile service businesses", "Carry the customer-to-payment workflow wherever the work takes you.", "/solutions/mobile-service-business-software"],
+              ].map(([title, description, href]) => (
+                <Link key={href} href={href} className="group rounded-2xl border border-white/10 bg-[#0b1729] p-6 transition hover:-translate-y-1 hover:border-cyan-300/40">
+                  <h3 className="text-xl font-bold">{title}</h3><p className="mt-3 leading-7 text-slate-400">{description}</p><p className="mt-5 text-sm font-bold text-cyan-300">Explore this solution <span className="transition group-hover:translate-x-1">→</span></p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="why-kuvlo" className="scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
