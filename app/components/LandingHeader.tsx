@@ -7,6 +7,7 @@ const LINKS = [
   { href: "/#features", label: "Features" },
   { href: "/#solutions", label: "Solutions" },
   { href: "/#why-kuvlo", label: "Why Kuvlo" },
+  { href: "/#pricing", label: "Pricing" },
 ];
 
 export default function LandingHeader() {

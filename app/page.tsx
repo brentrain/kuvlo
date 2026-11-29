@@ -91,6 +91,39 @@ const FEATURES = [
   },
 ];
 
+const PLANS = [
+  {
+    name: "Free",
+    tagline: "For getting started",
+    price: "$0",
+    period: "forever",
+    features: [
+      "Up to 5 clients",
+      "Job scheduling and customer records",
+      "Professional invoices",
+      "Pay Now button on every invoice",
+    ],
+    cta: "Start free",
+    href: "/auth?mode=signup&utm_campaign=signup&utm_content=pricing_free",
+    featured: false,
+  },
+  {
+    name: "Kuvlo Pro",
+    tagline: "Unlimited clients, full access",
+    price: "$29",
+    period: "/month",
+    features: [
+      "Unlimited clients",
+      "Everything in Free",
+      "Keep all your existing jobs, clients, and invoices",
+      "Cancel anytime from your billing page",
+    ],
+    cta: "Start free, upgrade when ready",
+    href: "/auth?mode=signup&utm_campaign=signup&utm_content=pricing_pro",
+    featured: true,
+  },
+];
+
 function FeaturePreview({ type }: { type: string }) {
   if (type === "schedule") {
     return (
@@ -308,6 +341,59 @@ export default function LandingPage() {
               <p className="text-2xl font-semibold leading-9">Everything you need to move a customer from booked to paid, without the bloat of enterprise software.</p>
               <p className="mt-5 text-cyan-200">Start free with your first five clients.</p>
             </div>
+          </div>
+        </section>
+
+        <section id="pricing" className="scroll-mt-20 border-t border-white/10 bg-white/[0.04] px-4 py-16 sm:px-6 sm:py-20">
+          <div className="mx-auto max-w-5xl">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sky-300">Pricing</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Simple pricing. No surprises.</h2>
+              <p className="mt-4 text-lg text-slate-400">Start free. Upgrade only when your business outgrows five clients.</p>
+            </div>
+
+            <div className="mt-12 grid gap-6 md:grid-cols-2">
+              {PLANS.map((plan) => (
+                <article
+                  key={plan.name}
+                  className={
+                    plan.featured
+                      ? "relative flex flex-col rounded-2xl border border-cyan-300/50 bg-gradient-to-br from-cyan-400/10 to-violet-500/15 p-7 shadow-2xl shadow-cyan-500/10 sm:p-8"
+                      : "flex flex-col rounded-2xl border border-white/10 bg-[#0b1729] p-7 sm:p-8"
+                  }
+                >
+                  {plan.featured ? (
+                    <span className="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-cyan-300 to-sky-400 px-3 py-1 text-xs font-black text-slate-950">For a growing business</span>
+                  ) : null}
+                  <h3 className="text-xl font-bold">{plan.name}</h3>
+                  <p className="mt-1 text-sm text-slate-400">{plan.tagline}</p>
+                  <p className="mt-6 flex items-end gap-1">
+                    <span className="text-5xl font-black tracking-tight">{plan.price}</span>
+                    <span className="pb-1.5 text-slate-400">{plan.period}</span>
+                  </p>
+                  <ul className="mt-7 space-y-3 text-sm text-slate-200">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-xs text-emerald-300">✓</span>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href={plan.href}
+                    className={
+                      plan.featured
+                        ? "mt-8 rounded-full bg-gradient-to-r from-cyan-300 to-sky-400 px-6 py-3.5 text-center text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:brightness-110"
+                        : "mt-8 rounded-full border border-white/20 px-6 py-3.5 text-center text-sm font-bold transition hover:bg-white/10"
+                    }
+                  >
+                    {plan.cta}
+                  </Link>
+                </article>
+              ))}
+            </div>
+
+            <p className="mt-8 text-center text-sm text-slate-400">No credit card required to start. Payments are handled securely by Polar.</p>
           </div>
         </section>
 
