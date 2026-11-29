@@ -31,6 +31,7 @@ type Invoice = {
   total_cents: number;
   status: string;
   notes: string | null;
+  payment_token: string | null;
 };
 
 type CompanyProfile = {
@@ -65,6 +66,7 @@ export default function InvoiceDetailPage() {
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [sendingText, setSendingText] = useState(false);
+  const [sendMenuOpen, setSendMenuOpen] = useState(false);
 
   useEffect(() => {
     const fetchInvoice = async () => {
@@ -264,8 +266,10 @@ export default function InvoiceDetailPage() {
     setError(null);
 
     try {
-      // Create SMS link with invoice URL
-      const invoiceUrl = `${window.location.origin}/invoices/${invoice.id}`;
+      // Link to the public pay page; /invoices/[id] requires the owner's login.
+      const invoiceUrl = invoice.payment_token
+        ? `${window.location.origin}/pay/${invoice.payment_token}`
+        : `${window.location.origin}/invoices/${invoice.id}`;
       const message = encodeURIComponent(
         `Invoice ${invoice.invoice_number} from ${companyProfile?.company_name || "Your Company"}\n\n` +
         `Amount: ${formatCurrency(invoice.total_cents)}\n` +
@@ -338,28 +342,57 @@ export default function InvoiceDetailPage() {
           >
             Print
           </button>
-          {client.email && (
-            <button
-              onClick={handleSendEmail}
-              disabled={sending}
-              className="rounded-md bg-green-600 px-6 py-2 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-50 shadow-lg"
-            >
-              {sending ? "Sending..." : "📧 Send Email"}
-            </button>
-          )}
-          {client.phone && (
-            <button
-              onClick={handleSendText}
-              disabled={sendingText}
-              className="rounded-md bg-blue-600 px-6 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50 shadow-lg"
-            >
-              {sendingText ? "Opening..." : "💬 Send Text"}
-            </button>
-          )}
-          {!client.email && !client.phone && (
-            <div className="rounded-md bg-yellow-500/20 border border-yellow-500/50 px-4 py-2 text-sm text-yellow-200">
-              ⚠️ No client email/phone - add in Clients page
+          {client.email || client.phone ? (
+            <div className="relative">
+              <button
+                onClick={() => setSendMenuOpen((open) => !open)}
+                disabled={sending || sendingText}
+                aria-haspopup="menu"
+                aria-expanded={sendMenuOpen}
+                className="rounded-md bg-red-600 px-6 py-2 text-sm font-bold text-white shadow-lg hover:bg-red-700 disabled:opacity-50"
+              >
+                {sending ? "Sending..." : sendingText ? "Opening..." : "Send Invoice ▾"}
+              </button>
+              {sendMenuOpen && (
+                <div
+                  role="menu"
+                  className="absolute right-0 z-20 mt-2 w-56 overflow-hidden rounded-md border border-slate-600 bg-slate-800 shadow-xl"
+                >
+                  {client.email && (
+                    <button
+                      role="menuitem"
+                      onClick={() => {
+                        setSendMenuOpen(false);
+                        handleSendEmail();
+                      }}
+                      className="block w-full px-4 py-3 text-left text-sm text-white hover:bg-slate-700"
+                    >
+                      📧 Email to {client.email}
+                    </button>
+                  )}
+                  {client.phone && (
+                    <button
+                      role="menuitem"
+                      onClick={() => {
+                        setSendMenuOpen(false);
+                        handleSendText();
+                      }}
+                      className="block w-full px-4 py-3 text-left text-sm text-white hover:bg-slate-700"
+                    >
+                      💬 Text to {client.phone}
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
+          ) : (
+            <button
+              onClick={() => router.push("/clients")}
+              className="rounded-md bg-red-600 px-6 py-2 text-sm font-bold text-white shadow-lg hover:bg-red-700"
+              title="Add an email or phone number for this client to send the invoice"
+            >
+              Send Invoice: add client email or phone
+            </button>
           )}
         </div>
       </div>
